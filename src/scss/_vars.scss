@@ -1,12 +1,49 @@
-// если вы хотите использовать sass-переменные - удалите root
-// colors
-:root {
-  // base
-  --font-family: "Open Sans", sans-serif;
-  --content-width: 1170px;
-  --container-offset: 15px;
-  --container-width: calc(var(--content-width) + (var(--container-offset) * 2));
 
-  // colors
-  --light-color: #fff;
-}
+$bg-page: #1a1a1e;
+$bg-panel: #222226;
+$bg-card: #26262b;
+$bg-card-alt: #2e2e33;
+$bg-accent: #23384f;
+
+// Текст
+$text-main: #e8e6e3;
+$text-muted: #b8b6b3;
+$text-dim: #9a9895;
+$text-placeholder: #7a7875;
+
+// Акценты
+$accent-link: #8ab4d8;
+$accent-btn: #2a6f97;
+$accent-heart: #c85a5a;
+$accent-focus: #2a6f97;
+
+// Границы
+$border-input: #3a3a40;
+$divider: #2e2e33;
+
+// Шрифты
+$font-serif: 'Forum', Georgia, 'Times New Roman', serif;
+$font-serif: 'Forum', Georgia, 'Times New Roman', serif;
+
+// Размеры
+$fs-xs: 12px;
+$fs-sm: 13px;
+$fs-base: 15px;
+$fs-md: 16px;
+$fs-lg: 20px;
+$fs-xl: 24px;
+
+// Отступы
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 12px;
+$space-lg: 16px;
+$space-xl: 24px;
+
+// Радиусы
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-pill: 999px;
+
+

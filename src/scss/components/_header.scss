@@ -1,1 +1,159 @@
-// ваш код
+.header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: $space-md $space-lg;
+  background: $bg-panel;
+  border-radius: 40px;
+  margin-top: 12px;
+  margin-left: 15px;
+  margin-right: 15px;
+  border: 1px solid rgba(138, 180, 216, 0.2);
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  &__monogram {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: $accent-btn;
+    color: $bg-page;
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  &__name {
+    color: $text-main;
+    font-family: $font-serif;
+    font-size: $fs-lg;
+    white-space: nowrap;
+
+    @media (max-width: 767px) {
+      display: none;
+    }
+  }
+
+  // --- ПОИСК ---
+  &__search {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  &__search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.75;
+  }
+
+  &__input {
+    width: 100%;
+    height: 40px;
+    padding: 0 96px 0 40px;
+    background: $bg-card;
+    border: 1px solid $border-input;
+    border-radius: 999px;
+    color: $text-main;
+    font-family: $font-sans;
+    font-size: $fs-base;
+
+    &::placeholder {
+      color: $text-placeholder;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accent-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &__btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    bottom: 4px;
+    height: auto;
+    width: 60px;
+    padding: 0 16px;
+    background: $accent-btn;
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: $font-sans;
+    font-size: 15px;
+    display: grid;
+    place-items: center;
+
+    &:hover {
+      background: #1f5a7a;
+    }
+
+    @media (max-width: 767px) {
+      display: none;
+    }
+  }
+
+  // --- ДЕЙСТВИЯ (+ и сердце) ---
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    flex-shrink: 0;
+  }
+
+  &__action {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: $bg-card;
+    border: 1px solid $border-input;
+    border-radius: 50%;
+    color: $text-dim;
+    font-family: $font-sans;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+      background: $bg-card-alt;
+      color: $text-main;
+    }
+
+    &--fav {
+      color: $text-dim;
+    }
+  }
+
+  // Картинка сердца
+  &__action-img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    display: block;
+    filter: grayscale(1) brightness(0.9);
+    opacity: 0.85;
+  }
+}

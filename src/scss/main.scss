@@ -6,11 +6,10 @@
 
 // подключения компонентов страницы
 @import "./components/header";
+@import './components/hero';
 
-// тестовые стили, удалите их
-.page__body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--vh);
+body {
+  background-color: $bg-page;   // #1a1a1e
+  color: $text-main;            // #e8e6e3
+  font-family: $font-sans;
 }

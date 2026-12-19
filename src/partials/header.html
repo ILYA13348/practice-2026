@@ -1,3 +1,24 @@
 <header class="header">
-  <div class="container"></div>
+  <a class="header__logo" href="/" aria-label="HumanHistory - на главную">
+    <span class="header__monogram">HH</span>
+    <span class="header__name">HumanHistory</span>
+  </a>
+  <form class="header__search" role="search">
+    <img class="header__search-icon" src="img/search.png" alt="" aria-hidden="true">
+
+    <input
+      class="header__input"
+      type="search"
+      name="q"
+      placeholder="Поиск по датам"
+      aria-label="Поиск по датам"
+      autocomplete="off"
+    >
+    <button class="header__btn" type="submit">→</button>
+  </form>
+
+  <div class="header__actions">
+    <button class="header__action" type="button" aria-label="Добавить статью"><img src="img/plus.png" alt=""></button>
+    <button class="header__action header__action--fav" type="button" aria-label="Избранное"><img src="img/liked.png" alt=""></button>
+  </div>
 </header>
