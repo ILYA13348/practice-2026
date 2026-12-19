@@ -1,0 +1,155 @@
+.tech-slider {
+  margin: 64px auto 24px;
+  padding: 0;
+  max-width: 1280px;
+  background: transparent;
+  border-radius: 0;
+  text-align: center;
+
+
+  &__title {
+    display: inline-block;
+    margin: 0 auto 18px;
+    padding: 8px 28px;
+    background: $bg-card;
+    border: 1px solid $border-input;
+    border-radius: 999px;
+    color: $text-main;
+    font-family: $font-sans;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  &__viewport {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  &__track {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  &__slide {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 24px;
+    background: $bg-card-alt;
+    border: 1px solid rgba(138, 180, 216, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    scroll-snap-align: center;
+    text-align: left;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      text-align: center;
+      gap: 16px;
+      padding: 16px;
+    }
+  }
+
+  &__img {
+    flex: 0 0 128px;
+    width: 128px;
+    height: 128px;
+    object-fit: cover;
+    border-radius: 16px;
+    background: $bg-card;
+
+    @media (max-width: 768px) {
+      flex: none;
+      width: 96px;
+      height: 96px;
+    }
+  }
+
+  &__body { flex: 1; min-width: 0; }
+
+  &__era {
+    display: block;
+    margin-bottom: 2px;
+    color: $text-dim;
+    font-family: $font-sans;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  &__name {
+    margin: 0 0 6px;
+    color: $text-main;
+    font-family: $font-serif;
+    font-size: 22px;
+    font-weight: 400;
+  }
+
+  &__text {
+    margin: 0;
+    color: $text-muted;
+    font-family: $font-sans;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  &__btn {
+    flex: 0 0 55px;
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid $border-input;
+    border-radius: 50%;
+    color: $text-muted;
+    // font-size: 10px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+
+    &:hover {
+      background: $bg-card;
+      color: $text-main;
+      border-color: rgba(138, 180, 216, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: $border-input;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+
+    &.is-active {
+      background: $accent-btn;
+      transform: scale(1.3);
+    }
+  }
+}
