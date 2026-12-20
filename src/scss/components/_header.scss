@@ -1,19 +1,22 @@
 .header {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: $space-md $space-lg;
-  background: $bg-panel;
-  border-radius: 40px;
-  margin-top: 12px;
-  margin-left: 15px;
-  margin-right: 15px;
-  border: 1px solid rgba(138, 180, 216, 0.2);
+  gap: 16px;
+  padding: 14px 20px;
+  margin: 12px 15px 0;
+
+  background: rgba(20, 20, 24, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 
   &__logo {
     display: flex;
     align-items: center;
-    gap: $space-sm;
+    gap: 10px;
     text-decoration: none;
     flex-shrink: 0;
   }
@@ -21,22 +24,25 @@
   &__monogram {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
     flex-shrink: 0;
-    border-radius: 50%;
-    background: $accent-btn;
-    color: $bg-page;
-    font-family: $font-serif;
-    font-weight: 400;
-    font-size: 22px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, $accent-btn, #2b6e91);
+    color: #fff;
+    font-family: $font-sans;
+    font-weight: 600;
+    font-size: 18px;
     line-height: 1;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
   }
 
   &__name {
     color: $text-main;
-    font-family: $font-serif;
-    font-size: $fs-lg;
+    font-family: $font-sans;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
     white-space: nowrap;
 
     @media (max-width: 767px) {
@@ -44,7 +50,7 @@
     }
   }
 
-  //поисе
+  // поиск
   &__search {
     position: relative;
     flex: 1;
@@ -55,7 +61,7 @@
 
   &__search-icon {
     position: absolute;
-    left: 16px;
+    left: 14px;
     top: 50%;
     transform: translateY(-50%);
     width: 16px;
@@ -63,27 +69,35 @@
     object-fit: contain;
     pointer-events: none;
     z-index: 1;
-    opacity: 0.75;
+    opacity: 0.55;
   }
 
   &__input {
     width: 100%;
-    height: 40px;
-    padding: 0 96px 0 40px;
-    background: $bg-card;
-    border: 1px solid $border-input;
-    border-radius: 999px;
+    height: 42px;
+    padding: 0 86px 0 38px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
     color: $text-main;
     font-family: $font-sans;
-    font-size: $fs-base;
+    font-size: 14px;
+    transition: background 0.2s, border-color 0.2s;
 
     &::placeholder {
       color: $text-placeholder;
+      opacity: 0.7;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.06);
     }
 
     &:focus-visible {
-      outline: 2px solid $accent-focus;
-      outline-offset: 2px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(96, 165, 250, 0.6);
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
     }
   }
 
@@ -93,20 +107,26 @@
     right: 4px;
     bottom: 4px;
     height: auto;
-    width: 60px;
-    padding: 0 16px;
-    background: $accent-btn;
+    width: 56px;
+    padding: 0 14px;
+    background: rgba(59, 130, 246, 0.85);
     color: #fff;
     border: 0;
-    border-radius: 999px;
+    border-radius: 8px;
     cursor: pointer;
     font-family: $font-sans;
-    font-size: 15px;
+    font-size: 14px;
+    font-weight: 500;
     display: grid;
     place-items: center;
+    transition: background 0.2s, transform 0.15s;
 
     &:hover {
-      background: #1f5a7a;
+      background: rgba(59, 130, 246, 1);
+    }
+
+    &:active {
+      transform: scale(0.97);
     }
 
     @media (max-width: 767px) {
@@ -117,7 +137,7 @@
   &__actions {
     display: flex;
     align-items: center;
-    gap: $space-sm;
+    gap: 8px;
     flex-shrink: 0;
   }
 
@@ -126,23 +146,32 @@
     height: 40px;
     display: grid;
     place-items: center;
-    background: $bg-card;
-    border: 1px solid $border-input;
-    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
     color: $text-dim;
     font-family: $font-sans;
-    font-size: 22px;
+    font-size: 20px;
     line-height: 1;
     cursor: pointer;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
 
     &:hover {
-      background: $bg-card-alt;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
       color: $text-main;
+    }
+
+    &:active {
+      transform: scale(0.95);
     }
 
     &--fav {
       color: $text-dim;
+
+      &:hover {
+        color: #f472b6;
+      }
     }
   }
 
@@ -152,6 +181,11 @@
     object-fit: contain;
     display: block;
     filter: grayscale(1) brightness(0.9);
-    opacity: 0.85;
+    opacity: 0.7;
+    transition: opacity 0.2s, filter 0.2s;
+
+    .header__action:hover & {
+      opacity: 1;
+    }
   }
 }
