@@ -1,24 +1,25 @@
 .tech-slider {
-  margin: 64px auto 24px;
+  margin: 64px auto 28px;
   padding: 0;
-  max-width: 1280px;
+  max-width: 1120px;
   background: transparent;
+  border: 0;
   border-radius: 0;
   text-align: center;
 
-
   &__title {
     display: inline-block;
-    margin: 0 auto 18px;
-    padding: 8px 28px;
+    margin: 0 auto 22px;
+    padding: 9px 30px;
     background: $bg-card;
-    border: 1px solid $border-input;
+    border: 1px solid rgba(138, 180, 216, 0.25);
     border-radius: 999px;
     color: $text-main;
     font-family: $font-sans;
     font-size: 18px;
     font-weight: 500;
     letter-spacing: 0.02em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
 
   &__viewport {
@@ -26,7 +27,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 20px;
     width: 100%;
   }
 
@@ -37,6 +38,7 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    scroll-behavior: smooth;
 
     &::-webkit-scrollbar { display: none; }
   }
@@ -45,12 +47,12 @@
     flex: 0 0 100%;
     display: flex;
     align-items: center;
-    gap: 24px;
-    padding: 20px 24px;
+    gap: 28px;
+    padding: 26px 30px;
     background: $bg-card-alt;
-    border: 1px solid rgba(138, 180, 216, 0.12);
-    border-radius: 20px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(138, 180, 216, 0.22);
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     scroll-snap-align: center;
     text-align: left;
 
@@ -58,22 +60,22 @@
       flex-direction: column;
       text-align: center;
       gap: 16px;
-      padding: 16px;
+      padding: 18px;
     }
   }
 
   &__img {
-    flex: 0 0 128px;
-    width: 128px;
-    height: 128px;
+    flex: 0 0 148px;
+    width: 148px;
+    height: 148px;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: 18px;
     background: $bg-card;
 
     @media (max-width: 768px) {
       flex: none;
-      width: 96px;
-      height: 96px;
+      width: 104px;
+      height: 104px;
     }
   }
 
@@ -89,10 +91,10 @@
   }
 
   &__name {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     color: $text-main;
     font-family: $font-serif;
-    font-size: 22px;
+    font-size: 26px;
     font-weight: 400;
   }
 
@@ -100,29 +102,64 @@
     margin: 0;
     color: $text-muted;
     font-family: $font-sans;
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  &__impact {
+    margin: 10px 0 0;
+    color: $accent-link;
+    font-family: $font-sans;
+    font-size: 13px;
   }
 
   &__btn {
-    flex: 0 0 55px;
-    width: 65px;
-    height: 65px;
+    position: relative;
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
     display: grid;
     place-items: center;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid $border-input;
-    border-radius: 50%;
-    color: $text-muted;
-    // font-size: 10px;
-    line-height: 1;
+    padding: 0;
+    background: transparent;
+    border: 0;
     cursor: pointer;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    transition: transform 0.15s;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #2f323a;
+      transition: background 0.2s;
+      z-index: 0;
+    }
+
+    &:hover::before {
+      background: #3a3f4a;             
+    }
 
     &:hover {
-      background: $bg-card;
-      color: $text-main;
-      border-color: rgba(138, 180, 216, 0.3);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accent-focus;
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+
+    &--prev::before {
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+    }
+
+    &--next::before {
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
     }
 
     @media (max-width: 768px) {
@@ -130,11 +167,21 @@
     }
   }
 
+  &__arrow {
+    position: relative;
+    z-index: 1;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+  }
+
   &__dots {
     display: flex;
     justify-content: center;
     gap: 8px;
-    margin-top: 20px;
+    margin-top: 18px;
   }
 
   &__dot {
@@ -145,11 +192,16 @@
     border-radius: 50%;
     background: $border-input;
     cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
+    transition: background 0.2s, transform 0.2s, width 0.2s;
+
+    &:hover {
+      background: $text-dim;
+    }
 
     &.is-active {
+      width: 22px;
+      border-radius: 999px;
       background: $accent-btn;
-      transform: scale(1.3);
     }
   }
 }
