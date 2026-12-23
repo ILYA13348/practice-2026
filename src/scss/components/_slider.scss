@@ -131,13 +131,13 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: #2f323a;
+      background: #3a3f4a;
       transition: background 0.2s;
       z-index: 0;
     }
 
     &:hover::before {
-      background: #3a3f4a;             
+      background: #474d5a;
     }
 
     &:hover {
@@ -155,11 +155,11 @@
     }
 
     &--prev::before {
-      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+      clip-path: path('M 58 4 L 62 8 L 62 56 Q 62 60 58 60 L 10 32 Z');
     }
 
     &--next::before {
-      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      clip-path: path('M 6 4 L 2 8 L 2 56 Q 2 60 6 60 L 54 32 Z');
     }
 
     @media (max-width: 768px) {

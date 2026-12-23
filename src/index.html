@@ -4,16 +4,26 @@
 @include('partials/head.html')
 
 <body class="page__body">
+  <div class="bg-fly bg-fly--2" aria-hidden="true"></div>
+  <div class="bg-fly bg-fly--3" aria-hidden="true"></div>
+  <!-- <div class="star"></div> -->
+
+
+
   <div class="site-container">
     @include('partials/header.html')
-    @include('partials/hero.html')
-    @include('partials/slider.html')
-    @include('partials/cards.html')
+
     <main class="main">
+      @include('partials/hero.html')
+      @include('partials/slider.html')
+      @include('partials/cards.html')
+      @include('partials/form.html')
     </main>
+
     @include('partials/footer.html')
-    <!-- @include('html/h1.html') пример include -->
   </div>
+
+  <!-- @include('html/h1.html') пример include -->
 </body>
 
 </html>

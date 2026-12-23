@@ -1,6 +1,8 @@
 <section class="catalog" aria-label="События">
+  <button class="catalog__toggle" type="button">Показать скрытые</button>
+
   <div class="catalog__list">
-    <article class="card" data-date="1641-12-16">
+    <article class="card" data-id="mazarin-1" data-date="1641-12-16" tabindex="0">
       <img class="card__img" src="img/mazarin.jpg" alt="Джулио Мазарини">
       <div class="card__body">
         <h2 class="card__title">Джулио Мазарини получил от папы римского кардинальскую мантию</h2>
@@ -8,19 +10,26 @@
           16 декабря 1641 года сицилийский дворянин Джулио Мазарини (фр. Jules Mazarin, 1602–1661),
           ставленник премьер-министра Франции герцога Ришелье, получил от папы римского Урбана VIII...
         </p>
+        <p class="card__full">
+          16 декабря 1641 года сицилийский дворянин Джулио Мазарини (фр. Jules Mazarin, 1602–1661),
+          ставленник премьер-министра Франции герцога Ришелье, получил от папы римского Урбана VIII
+          кардинальскую мантию. Это назначение укрепило его положение при французском дворе и стало
+          важным шагом на пути к должности первого министра. Мазарини продолжил политику Ришелье,
+          укрепил королевскую власть и подготовил Францию к эпохе Людовика XIV.
+        </p>
         <div class="card__actions">
-          <button class="card__action" type="button" aria-label="Скрыть">
+          <button class="card__action" type="button" data-action="hide" aria-label="Скрыть">
             <img src="img/eye.png" alt="">
           </button>
-          <button class="card__action" type="button" aria-label="В избранное">
+          <button class="card__action" type="button" data-action="fav" aria-label="В избранное">
             <img src="img/liked.png" alt="">
           </button>
-          <button class="card__action card__action--info" type="button" aria-label="Подробнее">i</button>
+          <button class="card__action card__action--info" type="button" data-action="expand" aria-expanded="false" aria-label="Подробнее">i</button>
         </div>
       </div>
     </article>
 
-    <article class="card" data-date="1773-12-16">
+    <article class="card" data-id="boston-tea-1" data-date="1773-12-16" tabindex="0">
       <img class="card__img" src="img/boston-tea.jpg" alt="Бостонское чаепитие">
       <div class="card__body">
         <h2 class="card__title">«Бостонское чаепитие»</h2>
@@ -29,19 +38,26 @@
           Бостона 16 декабря 1773 года, когда американские колонисты выбросили в воду ящики с чаем,
           принадлежавшие Английской...
         </p>
+        <p class="card__full">
+          «Бостонское чаепитие» (англ. Boston Tea Party) — акция протеста, произошедшая в гавани
+          Бостона 16 декабря 1773 года, когда американские колонисты выбросили в воду ящики с чаем,
+          принадлежавшие Английской Ост-Индской компании. Это событие стало одной из ключевых точек
+          напряжения между британской короной и североамериканскими колониями и приблизило начало
+          Войны за независимость США.
+        </p>
         <div class="card__actions">
-          <button class="card__action" type="button" aria-label="Скрыть">
+          <button class="card__action" type="button" data-action="hide" aria-label="Скрыть">
             <img src="img/eye.png" alt="">
           </button>
-          <button class="card__action" type="button" aria-label="В избранное">
+          <button class="card__action" type="button" data-action="fav" aria-label="В избранное">
             <img src="img/liked.png" alt="">
           </button>
-          <button class="card__action card__action--info" type="button" aria-label="Подробнее">i</button>
+          <button class="card__action card__action--info" type="button" data-action="expand" aria-expanded="false" aria-label="Подробнее">i</button>
         </div>
       </div>
     </article>
 
-    <article class="card" data-date="1896-08-01">
+    <article class="card" data-id="wright-1" data-date="1896-08-01" tabindex="0">
       <img class="card__img" src="img/wright.jpg" alt="Отцы авиации">
       <div class="card__body">
         <h2 class="card__title">«Отцы авиации»</h2>
@@ -50,19 +66,27 @@
           Орвилл Райт узнали о гибели немецкого изобретателя Отто Лилиенталя, который разбился
           во время полёта на своём планере.
         </p>
+        <p class="card__full">
+          В августе 1896 года американские велосипедные механики и пионеры авиации братья Уилбер и
+          Орвилл Райт узнали о гибели немецкого изобретателя Отто Лилиенталя, который разбился
+          во время полёта на своём планере. Гибель Лилиенталя стала для братьев важным уроком:
+          они поняли, что управляемый полёт требует не только подъёмной силы, но и надёжной системы
+          управления. В последующие годы они создали собственные планеры, а в 1903 году совершили
+          первый успешный полёт на самолёте с двигателем.
+        </p>
         <div class="card__actions">
-          <button class="card__action" type="button" aria-label="Скрыть">
+          <button class="card__action" type="button" data-action="hide" aria-label="Скрыть">
             <img src="img/eye.png" alt="">
           </button>
-          <button class="card__action" type="button" aria-label="В избранное">
+          <button class="card__action" type="button" data-action="fav" aria-label="В избранное">
             <img src="img/liked.png" alt="">
           </button>
-          <button class="card__action card__action--info" type="button" aria-label="Подробнее">i</button>
+          <button class="card__action card__action--info" type="button" data-action="expand" aria-expanded="false" aria-label="Подробнее">i</button>
         </div>
       </div>
     </article>
 
-    <article class="card" data-date="1641-12-16">
+    <article class="card" data-id="mazarin-2" data-date="1641-12-16" tabindex="0">
       <img class="card__img" src="img/mazarin.jpg" alt="Джулио Мазарини">
       <div class="card__body">
         <h2 class="card__title">Джулио Мазарини получил от папы...</h2>
@@ -70,19 +94,26 @@
           16 декабря 1641 года сицилийский дворянин Джулио Мазарини (фр. Jules Mazarin, 1602–1661),
           ставленник премьер-министра Франции герцога Ришелье, получил от папы римского Урбана VIII...
         </p>
+        <p class="card__full">
+          16 декабря 1641 года сицилийский дворянин Джулио Мазарини (фр. Jules Mazarin, 1602–1661),
+          ставленник премьер-министра Франции герцога Ришелье, получил от папы римского Урбана VIII
+          кардинальскую мантию. Это назначение укрепило его положение при французском дворе и стало
+          важным шагом на пути к должности первого министра. Мазарини продолжил политику Ришелье,
+          укрепил королевскую власть и подготовил Францию к эпохе Людовика XIV.
+        </p>
         <div class="card__actions">
-          <button class="card__action" type="button" aria-label="Скрыть">
+          <button class="card__action" type="button" data-action="hide" aria-label="Скрыть">
             <img src="img/eye.png" alt="">
           </button>
-          <button class="card__action" type="button" aria-label="В избранное">
+          <button class="card__action" type="button" data-action="fav" aria-label="В избранное">
             <img src="img/liked.png" alt="">
           </button>
-          <button class="card__action card__action--info" type="button" aria-label="Подробнее">i</button>
+          <button class="card__action card__action--info" type="button" data-action="expand" aria-expanded="false" aria-label="Подробнее">i</button>
         </div>
       </div>
     </article>
 
-    <article class="card" data-date="1773-12-16">
+    <article class="card" data-id="boston-tea-2" data-date="1773-12-16" tabindex="0">
       <img class="card__img" src="img/boston-tea.jpg" alt="Бостонское чаепитие">
       <div class="card__body">
         <h2 class="card__title">«Бостонское чаепитие»</h2>
@@ -91,19 +122,26 @@
           Бостона 16 декабря 1773 года, когда американские колонисты выбросили в воду ящики с чаем,
           принадлежавшие Английской...
         </p>
+        <p class="card__full">
+          «Бостонское чаепитие» (англ. Boston Tea Party) — акция протеста, произошедшая в гавани
+          Бостона 16 декабря 1773 года, когда американские колонисты выбросили в воду ящики с чаем,
+          принадлежавшие Английской Ост-Индской компании. Это событие стало одной из ключевых точек
+          напряжения между британской короной и североамериканскими колониями и приблизило начало
+          Войны за независимость США.
+        </p>
         <div class="card__actions">
-          <button class="card__action" type="button" aria-label="Скрыть">
+          <button class="card__action" type="button" data-action="hide" aria-label="Скрыть">
             <img src="img/eye.png" alt="">
           </button>
-          <button class="card__action" type="button" aria-label="В избранное">
+          <button class="card__action" type="button" data-action="fav" aria-label="В избранное">
             <img src="img/liked.png" alt="">
           </button>
-          <button class="card__action card__action--info" type="button" aria-label="Подробнее">i</button>
+          <button class="card__action card__action--info" type="button" data-action="expand" aria-expanded="false" aria-label="Подробнее">i</button>
         </div>
       </div>
     </article>
 
-    <article class="card" data-date="1896-08-01">
+    <article class="card" data-id="wright-2" data-date="1896-08-01" tabindex="0">
       <img class="card__img" src="img/wright.jpg" alt="Отцы авиации">
       <div class="card__body">
         <h2 class="card__title">«Отцы авиации»</h2>
@@ -112,22 +150,43 @@
           Орвилл Райт узнали о гибели немецкого изобретателя Отто Лилиенталя, который разбился
           во время полёта на своём планере.
         </p>
+        <p class="card__full">
+          В августе 1896 года американские велосипедные механики и пионеры авиации братья Уилбер и
+          Орвилл Райт узнали о гибели немецкого изобретателя Отто Лилиенталя, который разбился
+          во время полёта на своём планере. Гибель Лилиенталя стала для братьев важным уроком:
+          они поняли, что управляемый полёт требует не только подъёмной силы, но и надёжной системы
+          управления. В последующие годы они создали собственные планеры, а в 1903 году совершили
+          первый успешный полёт на самолёте с двигателем.
+        </p>
         <div class="card__actions">
-          <button class="card__action" type="button" aria-label="Скрыть">
+          <button class="card__action" type="button" data-action="hide" aria-label="Скрыть">
             <img src="img/eye.png" alt="">
           </button>
-          <button class="card__action" type="button" aria-label="В избранное">
+          <button class="card__action" type="button" data-action="fav" aria-label="В избранное">
             <img src="img/liked.png" alt="">
           </button>
-          <button class="card__action card__action--info" type="button" aria-label="Подробнее">i</button>
+          <button class="card__action card__action--info" type="button" data-action="expand" aria-expanded="false" aria-label="Подробнее">i</button>
         </div>
       </div>
     </article>
+
+    <p class="catalog__end">На этом пока все＞︿＜</p>
 
 
 
 
   </div>
+
+
+
+
+
+
+
+
+
+
+
 
   <p class="catalog__empty" hidden>Ничего не найдено. Попробуйте изменить запрос.</p>
 </section>

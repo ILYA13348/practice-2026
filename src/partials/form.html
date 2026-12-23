@@ -1,0 +1,68 @@
+<section class="contact" aria-label="Предложить событие">
+  <h2 class="contact__title">Предложить событие</h2>
+  <p class="contact__subtitle">
+    Знаете важное событие или изобретение, которого нет на сайте? Напишите нам, мы добавим его в библиотеку!
+  </p>
+
+  <form class="contact__form" novalidate>
+    <label class="contact__label">
+      Ваше имя
+      <input
+        class="contact__input"
+        type="text"
+        name="name"
+        placeholder="Иван Иванов"
+        required
+        minlength="2"
+      >
+    </label>
+
+    <label class="contact__label">
+      Email для ответа
+      <input
+        class="contact__input"
+        type="email"
+        name="email"
+        placeholder="ivan@example.com"
+        required
+      >
+    </label>
+
+    <label class="contact__label">
+      Название события
+      <input
+        class="contact__input"
+        type="text"
+        name="event_title"
+        placeholder="Например: Изобретение телефона"
+        required
+        minlength="3"
+      >
+    </label>
+
+    <label class="contact__label">
+      Дата или эпоха
+      <input
+        class="contact__input"
+        type="text"
+        name="event_date"
+        placeholder="Например: 1876 год или Древний мир"
+        required
+      >
+    </label>
+
+    <label class="contact__label">
+      Ссылка на источник (необязательно)
+      <input
+        class="contact__input"
+        type="url"
+        name="source"
+        placeholder="https://..."
+      >
+    </label>
+
+    <button class="contact__btn" type="submit">Отправить прдложение</button>
+
+    <p class="contact__status" role="status" aria-live="polite"></p>
+  </form>
+</section>

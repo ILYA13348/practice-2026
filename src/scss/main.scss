@@ -5,13 +5,27 @@
 @import "settings";
 
 @import "./components/header";
-@import './components/hero';
+@import "./components/hero";
 @import "./components/slider";
 @import "./components/card";
 @import "./components/footer";
+@import "./components/form";
+
+html,
+body {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+}
 
 body {
+  margin: 0;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+
   background-color: #0d0d0f;
   background-image:
     radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.9), transparent),
@@ -24,6 +38,98 @@ body {
     linear-gradient(180deg, #222226 0%, #0a0a0a 100%);
   background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
   background-size: 220px 220px, 220px 220px, 220px 220px, 220px 220px, 220px 220px, 220px 220px, 220px 220px, cover;
+
   color: $text-main;
   font-family: $font-sans;
 }
+
+.bg-fly {
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-image: url('../img/bust.png');
+
+  &--1 {
+    background-size: 500px auto;
+    opacity: 0.5;
+    animation: fly1 80s linear infinite;
+  }
+
+  &--2 {
+    background-size: 800px auto;
+    opacity: 0.3;
+    animation: fly2 140s linear infinite reverse;
+  }
+
+  &--3 {
+    background-size: 1100px auto;
+    opacity: 0.2;
+    animation: fly3 200s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fly1 {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-500px, 0, 0); }
+}
+
+@keyframes fly2 {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(800px, 0, 0); }
+}
+
+@keyframes fly3 {
+  from { transform: translate3d(-100px, 0, 0); }
+  to   { transform: translate3d(100px, 0, 0); }
+}
+
+.page__main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  padding: 20px 24px 28px;
+  background: $bg-panel;
+  border-top: 1px solid rgba(138, 180, 216, 0.15);
+  border-radius: 0;
+  color: $text-muted;
+  font-family: $font-sans;
+}
+
+
+
+
+
+
+
+
+
+
+  // .star{
+  //   position: fixed;
+  //   inset: -1%;
+  //   z-index: -1;
+  //   pointer-events: none;
+  //   background-size: 500px auto;
+  //   opacity: 0.5;
+  //   animation: fly1 80s linear infinite;
+  //   background-image: url('../img/star.png');
+
+  // }
